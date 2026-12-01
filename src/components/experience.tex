@@ -57,7 +57,7 @@
     {\TextDate{#3}}\par%
     \vspace{3.2pt}%
     \noindent\hspace*{\TimelineGutter}\usebox{\RoleBox}\par%
-    \IfLastTF{#1}{\vspace{14pt}}{\vspace{9pt}}%
+    \IfLastTF{#1}{\vspace{9.5pt}}{\vspace{7.5pt}}%
 }{}
 
 \NewDocumentEnvironment{SingleRole}{O{continue} m m m m +b}{%
@@ -73,5 +73,5 @@
     \noindent\hspace*{\TimelineGutter}{\TextItemSubtitle{#4}}\par%
     \vspace{3.2pt}%
     \noindent\hspace*{\TimelineGutter}\begin{minipage}[t]{\dimeval{\linewidth-\TimelineGutter}}{\raggedright\TextBody{#6}}\end{minipage}\par%
-    \IfLastTF{#1}{}{\vspace{14pt}}%
+    \IfLastTF{#1}{}{\vspace{9.5pt}}%
 }{}

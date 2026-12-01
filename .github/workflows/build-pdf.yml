@@ -1,0 +1,108 @@
+# build bilingual resume pdfs with lualatex and deliver them to private telegram
+# (zero public artifacts uploaded so private contact details stay protected)
+name: build pdfs (telegram)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'fonts/**'
+      - '.github/workflows/build-pdf.yml'
+  workflow_dispatch:
+    inputs:
+      paper:
+        description: page size (letter for us/americas, a4 for europe)
+        type: choice
+        options: [letter, a4]
+        default: letter
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: checkout repository
+        uses: actions/checkout@v4
+
+      - name: inject private contact from secrets (if configured)
+        env:
+          RESUME_EMAIL: ${{ secrets.RESUME_EMAIL }}
+          RESUME_PHONE: ${{ secrets.RESUME_PHONE }}
+        run: |
+          python3 - <<'PY'
+          import os, re, pathlib
+          email = os.environ.get("RESUME_EMAIL", "").strip()
+          phone = os.environ.get("RESUME_PHONE", "").strip()
+          if email and phone:
+              tel = re.sub(r"[^\d+]", "", phone)
+              content = (
+                  f"\\newcommand{{\\EmailHref}}{{\\href{{mailto:{email}}}{{{email}}}}}\n"
+                  f"\\newcommand{{\\PhoneHref}}{{\\href{{tel:{tel}}}{{{phone}}}}}\n"
+              )
+              pathlib.Path("src/contact.local.tex").write_text(content, encoding="utf-8")
+              print("injected contact.local.tex from repository secrets")
+          else:
+              print("RESUME_EMAIL/RESUME_PHONE not set; using public contact.example.tex fallback")
+          PY
+
+      - name: compile en & es pdfs with lualatex
+        env:
+          PAPER: ${{ inputs.paper || 'letter' }}
+        run: |
+          case "$PAPER" in
+            letter|a4) ;;
+            *) echo "invalid paper option: $PAPER"; exit 1 ;;
+          esac
+
+          docker run --rm \
+            -e PAPER="$PAPER" \
+            -v "${{ github.workspace }}:/work" \
+            -w /work/src \
+            ghcr.io/xu-cheng/texlive-alpine:latest \
+            sh -euc '
+              for pass in 1 2; do
+                lualatex -interaction=nonstopmode -halt-on-error -jobname=Nathalie_Zambrano_Resume_EN "\def\ResumeLang{en}\def\ResumePaper{$PAPER}\input{resume}"
+              done
+              for pass in 1 2; do
+                lualatex -interaction=nonstopmode -halt-on-error -jobname=Nathalie_Zambrano_CV_ES "\def\ResumeLang{es}\def\ResumePaper{$PAPER}\input{resume}"
+              done
+            '
+
+      - name: send pdfs to private telegram chat
+        env:
+          PAPER: ${{ inputs.paper || 'letter' }}
+          SHORT_SHA: ${{ github.sha }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "TELEGRAM_BOT_TOKEN/TELEGRAM_CHAT_ID not configured; skipping telegram delivery"
+            exit 0
+          fi
+
+          short_sha="${SHORT_SHA%"${SHORT_SHA#???????}"}"
+          send_doc() {
+            file="$1"
+            caption="$2"
+            code=$(curl -sS -o /tmp/tg_resp.json -w "%{http_code}" \
+              -F "chat_id=${TELEGRAM_CHAT_ID}" \
+              -F "document=@${file}" \
+              -F "caption=${caption}" \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")
+            if [ "$code" != "200" ]; then
+              echo "telegram upload failed for ${file} with HTTP ${code}"
+              rm -f /tmp/tg_resp.json
+              exit 1
+            fi
+            rm -f /tmp/tg_resp.json
+          }
+
+          send_doc "src/Nathalie_Zambrano_Resume_EN.pdf" "🎀 Resume (EN · ${PAPER} · ${short_sha})"
+          send_doc "src/Nathalie_Zambrano_CV_ES.pdf" "🎀 CV (ES · ${PAPER} · ${short_sha})"
+
+      - name: clean up private contact & generated pdfs
+        if: always()
+        run: rm -f src/contact.local.tex src/Nathalie_Zambrano_*.pdf src/*.aux src/*.log src/*.out

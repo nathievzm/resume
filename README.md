@@ -20,6 +20,7 @@ My ATS-friendly software engineering résumé, built with **LuaLaTeX** and **LaT
 
 ```text
 resume/
+├── .github/workflows/       # optional cloud build -> private telegram delivery
 ├── .vscode/settings.json    # LuaLaTeX recipes (default, EN, ES, EN + ES) & LTeX+
 ├── docs/                    # Sanitized PNG previews for README
 ├── fonts/                   # Bundled Sora, Inter & Monaspace Neon weights
@@ -92,6 +93,21 @@ To verify ATS text extraction after edits:
 ```bash
 pdftotext src/resume.pdf - | head -n 60
 ```
+
+### ☁️ mobile / cloud builds (telegram)
+
+If you want to compile and download updated PDFs from your phone without opening a laptop, [.github/workflows/build-pdf.yml](.github/workflows/build-pdf.yml) builds both `EN` and `ES` PDFs in LuaLaTeX and sends them directly to your private Telegram chat (never uploading public GitHub Actions artifacts).
+
+Add these optional repository secrets under **Settings → Secrets and variables → Actions**:
+
+| Secret | Purpose |
+| :--- | :--- |
+| `RESUME_EMAIL` | Personal email injected into `contact.local.tex` during build |
+| `RESUME_PHONE` | Personal phone injected into `contact.local.tex` during build |
+| `TELEGRAM_BOT_TOKEN` | Bot token from `@BotFather` |
+| `TELEGRAM_CHAT_ID` | Your personal Telegram chat ID (e.g. via `@userinfobot`) |
+
+Trigger from any push to `main` touching `src/` or `fonts/`, or manually via **Actions → build pdfs (telegram) → Run workflow** (`letter` or `a4`).
 
 ---
 
