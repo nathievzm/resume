@@ -11,19 +11,48 @@
 % ----------------------------------------------------------------------------
 \CompanyGroup{Chicks Gold Inc.}{Remoto · Toronto, ON, Canadá}{Jun 2023 – Actualidad}
 
-\begin{TimelineRole}{Information Technology Portfolio Leader}{Ene 2025 – Actualidad}
+\IfCompactTF{%
+\begin{TimelineRole}{Engineering Portfolio Leader (Frontend y Design Systems)}{Ene 2025 – Actualidad}
     \begin{itemize}
-        \item Diseñé la arquitectura y migré un \TextStrong{chat de órdenes multi-flujo} (compra/venta/swap; agentes y sellers P2P) y el \TextStrong{selector de pagos en checkout} a \TextStrong{Lit Web Components} en nuestro \TextStrong{Design System (CDS)}, unificando \TextStrong{design tokens (CSS Custom Properties)}, theming SCSS multi-marca y documentación en \TextStrong{Storybook} en \TextStrong{4 plataformas} (con SSO).
-        \item Configuré \TextStrong{pipelines CI/CD frontend y backend} (\TextStrong{Azure DevOps Pipelines} y \TextStrong{GitHub Actions}—build, lint y tests de la librería), implementé \TextStrong{Cypress E2E} en \TextStrong{5 repositorios} (suites nocturnas en 3 repos activos, estándares y PR reviews) y creé \texttt{\TextStrong{@chicks-group/hooks}} (CLI Husky/Commitlint para ramas, lint e i18n).
-        \item Lideré entregas de \TextStrong{10+ ingenieros (4 plataformas)}, lanzando un \TextStrong{marketplace P2P} de activos digitales (hasta \TextStrong{4 lotes de hotfixes/día}), adoptando \TextStrong{Feature Flags/SonarQube} y migrando \TextStrong{Azure DevOps a GitHub/Linear}.
-        \item Clasifiqué \TextStrong{\textasciitilde{}200 bugs post-lanzamiento del marketplace P2P} y creé \texttt{\TextStrong{chicks-tickets}} (\TextStrong{plugin de Claude Code} con custom skills, hooks e \TextStrong{integraciones MCP con Azure DevOps/Linear}), reduciendo el refinamiento de \TextStrong{1--4 h a minutos} y automatizando hilos en Discord.
+        \item Creé \TextStrong{Lit Web Components agnósticos} (Shadow DOM; \TextStrong{Angular, React y Vue}) en \TextStrong{CDS}—migrando \TextStrong{chat} y \TextStrong{pagos} con \TextStrong{tokens CSS}, theming SCSS, \TextStrong{Storybook} y \TextStrong{WAI-ARIA}/teclado, además de \TextStrong{autocompletado Google Places} (\texttt{ArrowUp/Down/Esc}, \texttt{aria-selected}) en \TextStrong{4 plataformas} (con SSO).
+        \item Configuré \TextStrong{pipelines CI/CD FE y BE} (\TextStrong{Azure DevOps} y \TextStrong{GitHub Actions}), habilité \TextStrong{quality gates a11y en SonarQube} bloqueando PRs, implementé \TextStrong{Cypress E2E} en \TextStrong{5 repos} (nocturnas en 3) y creé \texttt{\TextStrong{@chicks-group/hooks}}.
+        \item Lideré entregas de \TextStrong{10+ ingenieros (4 plataformas)} lanzando un \TextStrong{marketplace P2P} (4 hotfixes/día) con \TextStrong{Feature Flags}; triaje de \TextStrong{\textasciitilde{}200 bugs} con \texttt{\TextStrong{chicks-tickets}} (\TextStrong{plugin Claude Code} con integraciones MCP).
+        \item Audité pagos de \TextStrong{ChicksX} (\TextStrong{MySQL y C\#/.NET}—\TextStrong{\textasciitilde{}\$1,300/mes fees}, 17.7 min BTC, bug doble aprobación) con \TextStrong{aval del CEO} para recargas, y diseñé \TextStrong{prototipos UX del Admin Panel} (drawer, validación de wallets, 2 pasos).
+    \end{itemize}
+\end{TimelineRole}
+
+\begin{TimelineRole}{Product Engineering Team Leader}{Feb 2024 – Ene 2025}
+    \begin{itemize}
+        \item Co-lideré el \TextStrong{monorepo CDS (10 paquetes, pnpm/Lerna)}: \TextStrong{14+ Lit Web Components}, \TextStrong{tokens CSS}, \TextStrong{Storybook}, \TextStrong{WAI-ARIA}, helpers/validadores/tipos y un \TextStrong{sistema SVG TS Map} que reemplazó CDN/S3.
+        \item Modelé el \TextStrong{marketplace P2P (UML)} y lideré un \TextStrong{squad de 8+ ingenieros} en TypeScript, Lit, C\#, .NET y MySQL.
+    \end{itemize}
+\end{TimelineRole}
+
+\begin{TimelineRole}[last]{Specialist Engineer y Analyst Engineer}{Jun 2023 – Feb 2024}
+    \begin{itemize}
+        \item Mentoricé juniors, lideré \TextStrong{SEO y navegación semántica}, y mantuve estabilidad con \TextStrong{Git cherry-picking} y hotfixes.
+    \end{itemize}
+\end{TimelineRole}
+
+\begin{SingleRole}[last]{CreaApps · GTO Trainer · BINWUS}{Remoto}{Associate Team Leader e Ingeniera de Software}{Sep 2021 – Abr 2023}
+    \begin{itemize}
+        \item Lideré squads hasta de \TextStrong{6 ingenieros} entregando apps (Figma/PostgreSQL a producción) en \TextStrong{TypeScript, Angular, NgRx, Node.js, Express y GCP}; diseñé pruebas técnicas y estandaricé Scrum/Kanban.
+    \end{itemize}
+\end{SingleRole}
+}{%
+\begin{TimelineRole}{Engineering Portfolio Leader (Frontend y Design Systems)}{Ene 2025 – Actualidad}
+    \begin{itemize}
+        \item Creé \TextStrong{Lit Web Components agnósticos} (Shadow DOM, interoperables en \TextStrong{Angular, React y Vue}) en \TextStrong{CDS}—migrando \TextStrong{chat} y \TextStrong{pagos} con \TextStrong{design tokens CSS}, SCSS multi-marca, \TextStrong{Storybook} y \TextStrong{WAI-ARIA}/teclado y foco, además de un \TextStrong{autocompletado accesible con Google Places} (\texttt{ArrowUp/Down/Esc}, \texttt{aria-selected}) en \TextStrong{4 plataformas} (con SSO).
+        \item Configuré \TextStrong{pipelines CI/CD FE/BE} (\TextStrong{Azure DevOps} y \TextStrong{GitHub Actions}—build, lint y tests UI), habilité \TextStrong{quality gates de a11y en SonarQube} bloqueando PRs con regresiones, implementé \TextStrong{Cypress E2E} en \TextStrong{5 repos} (ejecuciones nocturnas en 3 y validación en PRs) y creé \texttt{\TextStrong{@chicks-group/hooks}} (CLI Husky/Commitlint para ramas/lint/i18n).
+        \item Lideré entregas de \TextStrong{10+ ingenieros (4 plataformas)}, lanzando un \TextStrong{marketplace P2P} de activos digitales (hasta \TextStrong{4 lotes de hotfixes/día}), adoptando \TextStrong{Feature Flags} y migrando \TextStrong{Azure DevOps a GitHub/Linear}.
+        \item Realicé el triaje y diagnóstico de \TextStrong{\textasciitilde{}200 bugs post-lanzamiento del marketplace P2P} y creé \texttt{\TextStrong{chicks-tickets}} (\TextStrong{plugin de Claude Code} con custom skills, hooks e \TextStrong{integraciones MCP con Azure DevOps/Linear}), reduciendo el refinamiento de \TextStrong{1--4 h a minutos} y automatizando hilos en Discord.
         \item Audité pagos del \TextStrong{crypto exchange ChicksX} con \TextStrong{MySQL y C\#/.NET}, hallando \TextStrong{\textasciitilde{}\$1,300/mes en fees de auto-swap}, \TextStrong{esperas de 17.7 min en BTC} y un \TextStrong{bug de doble aprobación}; logré el \TextStrong{aval del CEO} para recargas de wallets y diseñé \TextStrong{prototipos UX del Admin Panel} (drawer de pagos, validación de wallets y aprobación en 2 pasos).
     \end{itemize}
 \end{TimelineRole}
 
-\begin{TimelineRole}[last]{Product Engineer Team Leader}{Feb 2024 – Ene 2025}
+\begin{TimelineRole}[last]{Product Engineering Team Leader}{Feb 2024 – Ene 2025}
     \begin{itemize}
-        \item Co-lideré el \TextStrong{monorepo del Design System CDS (10 paquetes, pnpm/Lerna)}: \TextStrong{14+ Lit Web Components} con \TextStrong{design tokens (CSS Custom Properties)}, documentación en \TextStrong{Storybook}, helpers/validadores/tipos y un \TextStrong{sistema de iconos SVG con TypeScript Map} que reemplazó cargas CDN/S3.
+        \item Co-lideré el \TextStrong{monorepo del Design System CDS (10 paquetes, pnpm/Lerna)}: \TextStrong{14+ Lit Web Components agnósticos} con \TextStrong{design tokens CSS}, \TextStrong{Storybook}, \TextStrong{WAI-ARIA}, helpers/validadores/tipos y un \TextStrong{sistema SVG con TypeScript Map} que reemplazó cargas CDN/S3.
         \item Modelé flujos end-to-end del \TextStrong{marketplace P2P (diagramas UML)}, definí estándares de \TextStrong{Feature Flags} y desarrollé módulos de ofertas, saldos, reembolsos y asignación de órdenes en TypeScript, Lit, C\#, .NET y MySQL.
         \item Lideré un \TextStrong{squad de 8+ ingenieros} en specs técnicas, sprints, \TextStrong{code reviews de PRs} y \TextStrong{despliegues a producción}.
     \end{itemize}
@@ -34,7 +63,7 @@
 
 \begin{TimelineRole}{Specialist Engineer (Team Lead Assistant)}{Ago 2023 – Feb 2024}
     \begin{itemize}
-        \item Incorporé a ingenieros junior mediante \TextStrong{sesiones de onboarding}, wikis, code reviews y refinamiento de tickets.
+        \item Lideré el \TextStrong{onboarding y mentoría} de ingenieros junior mediante wikis técnicas, code reviews y refinamiento de tickets.
         \item Mantuve y refactoricé módulos clave asegurando estabilidad con \TextStrong{Git cherry-picking} y \TextStrong{hotfixes en producción}.
     \end{itemize}
 \end{TimelineRole}
@@ -80,4 +109,5 @@
         \item Implementé módulos full-stack en \TextStrong{Angular, Node.js, Express y Swagger}, resolviendo defectos funcionales.
         \item Desarrollé \TextStrong{funciones y parches PostgreSQL} para habilitar nuevas capacidades y mejorar la confiabilidad SQL.
     \end{itemize}
-\end{SingleRole}
+\end{SingleRole}%
+}

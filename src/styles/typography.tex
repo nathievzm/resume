@@ -84,7 +84,7 @@
 \NewDocumentCommand{\TextBody}{m}{%
     {%
         \WeightRegular%
-        \fontsize{\TypeBase pt}{13.2pt}\selectfont%
+        \IfCompactTF{\fontsize{8.5pt}{11.2pt}}{\fontsize{\TypeBase pt}{13.2pt}}\selectfont%
         \color{InkPrimary}%
         #1%
     }%

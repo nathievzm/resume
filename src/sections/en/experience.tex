@@ -10,19 +10,48 @@
 % ----------------------------------------------------------------------------
 \CompanyGroup{Chicks Gold Inc.}{Remote · Toronto, ON, Canada}{Jun 2023 – Present}
 
-\begin{TimelineRole}{Information Technology Portfolio Leader}{Jan 2025 – Present}
+\IfCompactTF{%
+\begin{TimelineRole}{Engineering Portfolio Leader (Frontend \& Design Systems)}{Jan 2025 – Present}
     \begin{itemize}
-        \item Architected and migrated a \TextStrong{multi-flow order chat} (buy/sell/swap; customer–agent \& P2P seller) and \TextStrong{checkout payment selector} to \TextStrong{Lit Web Components} in our \TextStrong{CDS Design System}, unifying \TextStrong{CSS Custom Properties design tokens}, multi-brand SCSS theming, and \TextStrong{Storybook} docs across \TextStrong{4 platforms} (incl. SSO).
-        \item Configured \TextStrong{frontend \& backend CI/CD pipelines} (\TextStrong{Azure DevOps Pipelines} \& \TextStrong{GitHub Actions}—build, lint, and component-library tests), set up \TextStrong{Cypress E2E} across \TextStrong{5 repositories} (nightly suites in 3 active repos, standards \& PR reviews), and built \texttt{\TextStrong{@chicks-group/hooks}} (Husky/Commitlint CLI for branch, lint, and i18n gates).
-        \item Led delivery across a \TextStrong{10+ engineer department (4 platforms)}—launching a \TextStrong{P2P digital-goods marketplace} (up to \TextStrong{4 hotfix batches/day}), adopting \TextStrong{Feature Flags} and \TextStrong{SonarQube}, and migrating \TextStrong{Azure DevOps to GitHub \& Linear}.
+        \item Built \TextStrong{framework-agnostic Lit Web Components} (Shadow DOM; \TextStrong{Angular, React \& Vue} ready) in \TextStrong{CDS}—migrating \TextStrong{order chat} \& \TextStrong{checkout payments} with \TextStrong{CSS tokens}, SCSS theming, \TextStrong{Storybook}, and \TextStrong{WAI-ARIA}/keyboard focus, alongside \TextStrong{Google Places autocomplete} (\texttt{ArrowUp/Down/Esc}, \texttt{aria-selected}) across \TextStrong{4 platforms} (incl. SSO).
+        \item Configured \TextStrong{FE/BE CI/CD pipelines} (\TextStrong{Azure DevOps} \& \TextStrong{GitHub Actions}), enabled \TextStrong{SonarQube automated a11y gates} blocking PRs, set up \TextStrong{Cypress E2E} in \TextStrong{5 repos} (nightly in 3), and built \texttt{\TextStrong{@chicks-group/hooks}}.
+        \item Led a \TextStrong{10+ engineer department (4 platforms)} launching a \TextStrong{P2P marketplace} (up to 4 hotfixes/day) with \TextStrong{Feature Flags}; triaged ~200 bugs via \texttt{\TextStrong{chicks-tickets}} (\TextStrong{Claude Code plugin} with Azure DevOps/Linear MCP integrations).
+        \item Audited \TextStrong{ChicksX} payouts (\TextStrong{MySQL \& C\#/.NET}—\TextStrong{\textasciitilde{}\$1,300/mo fees}, 17.7-min BTC delays, double-approval bug) securing \TextStrong{CEO buy-in} for wallet refills, and prototyped \TextStrong{Admin Panel UX} (payout drawer, wallet guard, 2-step approval).
+    \end{itemize}
+\end{TimelineRole}
+
+\begin{TimelineRole}{Product Engineering Team Leader}{Feb 2024 – Jan 2025}
+    \begin{itemize}
+        \item Co-owned the \TextStrong{10-package pnpm/Lerna CDS monorepo}: \TextStrong{14+ Lit Web Components}, \TextStrong{CSS design tokens}, \TextStrong{Storybook}, \TextStrong{WAI-ARIA}, shared helpers/validators/types, and a \TextStrong{TS Map SVG icon system} replacing CDN/S3 fetches.
+        \item Modeled \TextStrong{P2P marketplace workflows (UML)} and led an \TextStrong{8+ engineer squad} shipping TypeScript, Lit, C\#, .NET, and MySQL modules.
+    \end{itemize}
+\end{TimelineRole}
+
+\begin{TimelineRole}[last]{Specialist Engineer \& Analyst Engineer}{Jun 2023 – Feb 2024}
+    \begin{itemize}
+        \item Mentored juniors, led \TextStrong{SEO \& semantic navigation} refactors, and kept stability via \TextStrong{Git cherry-picking} \& hotfixes.
+    \end{itemize}
+\end{TimelineRole}
+
+\begin{SingleRole}[last]{CreaApps · GTO Trainer · BINWUS}{Remote}{Associate Team Leader \& Software Engineer}{Sep 2021 – Apr 2023}
+    \begin{itemize}
+        \item Led squads up to \TextStrong{6 engineers} delivering client web apps (Figma/PostgreSQL to production) in \TextStrong{TypeScript, Angular, NgRx, Node.js, Express, GCP}; designed hiring tests and standardized Scrum/Kanban.
+    \end{itemize}
+\end{SingleRole}
+}{%
+\begin{TimelineRole}{Engineering Portfolio Leader (Frontend \& Design Systems)}{Jan 2025 – Present}
+    \begin{itemize}
+        \item Built \TextStrong{framework-agnostic Lit Web Components} (Shadow DOM, interoperable across \TextStrong{Angular, React \& Vue}) in \TextStrong{CDS}—migrating \TextStrong{order chat} \& \TextStrong{checkout payments} with \TextStrong{CSS tokens}, multi-brand SCSS, \TextStrong{Storybook}, and \TextStrong{WAI-ARIA}/keyboard, plus \TextStrong{Google Places autocomplete} (\texttt{ArrowUp/Down/Esc}, \texttt{aria-selected}) in \TextStrong{4 platforms} (incl. SSO).
+        \item Configured \TextStrong{FE/BE CI/CD pipelines} (\TextStrong{Azure DevOps} \& \TextStrong{GitHub Actions}—build, lint, UI tests), enabled \TextStrong{SonarQube automated a11y gates} blocking PRs, set up \TextStrong{Cypress E2E} across \TextStrong{5 repos} (nightly in 3, PR reviews), and built \texttt{\TextStrong{@chicks-group/hooks}} (Husky/Commitlint CLI for branch/lint/i18n).
+        \item Led delivery across a \TextStrong{10+ engineer department (4 platforms)}—launching a \TextStrong{P2P digital-goods marketplace} (up to \TextStrong{4 hotfix batches/day}), adopting \TextStrong{Feature Flags}, and migrating \TextStrong{Azure DevOps to GitHub \& Linear}.
         \item Triaged \TextStrong{\textasciitilde{}200 P2P marketplace post-launch bugs} and built \texttt{\TextStrong{chicks-tickets}} (\TextStrong{Claude Code plugin} with custom skills, hooks, and \TextStrong{Azure DevOps/Linear MCP integrations}), cutting ticket refinement from \TextStrong{1--4 hrs to minutes} and automating Discord threads.
         \item Audited \TextStrong{ChicksX crypto-exchange} payouts via \TextStrong{MySQL \& C\#/.NET}, uncovering \TextStrong{\textasciitilde{}\$1,300/mo in auto-swap fees}, \TextStrong{17.7-min BTC payout delays}, and a \TextStrong{double-approval bug}; secured \TextStrong{CEO buy-in} for wallet refills and prototyped \TextStrong{Admin Panel UX} flows (payout drawer, wallet-mismatch guard, 2-step approval).
     \end{itemize}
 \end{TimelineRole}
 
-\begin{TimelineRole}[last]{Product Engineer Team Leader}{Feb 2024 – Jan 2025}
+\begin{TimelineRole}[last]{Product Engineering Team Leader}{Feb 2024 – Jan 2025}
     \begin{itemize}
-        \item Co-owned the \TextStrong{10-package pnpm/Lerna CDS Design System monorepo}, building \TextStrong{14+ Lit Web Components} with \TextStrong{CSS Custom Properties design tokens}, \TextStrong{Storybook} documentation, shared helpers/validators/types, and a \TextStrong{TypeScript Map SVG icon system} replacing CDN/S3 fetches.
+        \item Co-owned the \TextStrong{10-package pnpm/Lerna CDS monorepo}, building \TextStrong{14+ framework-agnostic Lit Web Components} with \TextStrong{CSS design tokens}, \TextStrong{Storybook}, \TextStrong{WAI-ARIA}, shared helpers/validators/types, and a \TextStrong{TypeScript Map SVG icon system} replacing CDN/S3 fetches.
         \item Modeled end-to-end \TextStrong{P2P marketplace workflows (UML activity diagrams)}, set \TextStrong{Feature Flags} standards, and built seller-offer, balance, refund state-logic, and order-assignment modules in TypeScript, Lit, C\#, .NET, and MySQL.
         \item Led an \TextStrong{8+ engineer squad} through technical specs, sprint planning, \TextStrong{PR code reviews}, and \TextStrong{production deployments}.
     \end{itemize}
@@ -79,4 +108,5 @@
         \item Implemented full-stack modules in \TextStrong{Angular, Node.js, Express, and Swagger}, resolving functional defects.
         \item Authored \TextStrong{PostgreSQL functions and schema patches} to support new capabilities and improve query reliability.
     \end{itemize}
-\end{SingleRole}
+\end{SingleRole}%
+}

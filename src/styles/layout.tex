@@ -4,7 +4,7 @@
 
 \makeatletter
 \NewDocumentCommand{\ApplyNormalSize}{}{%
-    \@setfontsize\normalsize{\TypeBase pt}{13.2pt}%
+    \IfCompactTF{\@setfontsize\normalsize{8.5pt}{11.2pt}}{\@setfontsize\normalsize{\TypeBase pt}{13.2pt}}%
 }
 \makeatother
 
@@ -28,7 +28,7 @@
         label=\Bullet,%
         leftmargin=1.25em,%
         labelsep=0.6em,%
-        itemsep=3.0pt,%
+        itemsep=\IfCompactTF{1.4pt}{3.0pt},%
         parsep=0pt,%
         topsep=0pt,%
         partopsep=0pt%
@@ -45,13 +45,13 @@
         \hypersetup{%
             pdflang={es},%
             pdftitle={Nathalie Zambrano — Ingeniera Frontend Senior | Design Systems},%
-            pdfkeywords={Ingeniera Frontend Senior, Design Systems, Design Tokens, Storybook, Lit, Web Components, TypeScript, Angular, Cypress, CI/CD, Bun, C\#, .NET, Node.js}%
+            pdfkeywords={Ingeniera Frontend Senior, Design Systems, Design Tokens, Web Accessibility, a11y, WAI-ARIA, Storybook, Lit, Web Components, TypeScript, Angular, Cypress, CI/CD, Bun, C\#, .NET, Node.js}%
         }%
     }{%
         \hypersetup{%
             pdflang={en-US},%
             pdftitle={Nathalie Zambrano — Senior Frontend \& Design Systems Engineer},%
-            pdfkeywords={Senior Frontend Engineer, Design Systems Engineer, UI Platform, Design Tokens, Storybook, Lit, Web Components, TypeScript, Angular, Cypress, CI/CD Pipelines, Bun, C\#, .NET, Node.js}%
+            pdfkeywords={Senior Frontend Engineer, Design Systems Engineer, UI Platform, Design Tokens, Web Accessibility, a11y, WAI-ARIA, Storybook, Lit, Web Components, TypeScript, Angular, Cypress, CI/CD Pipelines, Bun, C\#, .NET, Node.js}%
         }%
     }%
 }

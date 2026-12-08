@@ -3,7 +3,7 @@
 % ============================================================================
 
 \NewDocumentCommand{\Section}{o m}{%
-    \vspace{13pt}%
+    \vspace{\IfCompactTF{8pt}{13pt}}%
     \NeedSpace{5\baselineskip}%
     \noindent\IfValueT{#1}{\Icon{#1}}\TextSectionTitle{#2}\par%
     \nointerlineskip\vspace{4pt}%
@@ -11,5 +11,5 @@
         \fill[BrandPrimary] (0,-0.8pt) rectangle (30pt,0.8pt);%
         \fill[Hairline] (30pt,-0.275pt) rectangle (\linewidth,0.275pt);%
     }\par%
-    \nointerlineskip\vspace{8pt}%
+    \nointerlineskip\vspace{\IfCompactTF{5pt}{8pt}}%
 }

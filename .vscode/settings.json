@@ -26,7 +26,10 @@
       "Datadog",
       "Antigravity",
       "Codex",
-      "LuaLaTeX"
+      "LuaLaTeX",
+      "WAI-ARIA",
+      "a11y",
+      "ChicksX"
     ],
     "es": [
       "Nathalie",
@@ -53,6 +56,9 @@
       "Antigravity",
       "Codex",
       "LuaLaTeX",
+      "WAI-ARIA",
+      "a11y",
+      "ChicksX",
       "hotfixes",
       "monorepo",
       "wireframes",
@@ -108,6 +114,26 @@
         "-jobname=resume-es",
         "\\def\\ResumeLang{es}\\input{%DOCFILE%}"
       ]
+    },
+    {
+      "name": "lualatex-en-compact",
+      "command": "lualatex",
+      "args": [
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-jobname=resume-en-compact",
+        "\\def\\ResumeLang{en}\\def\\ResumeCompact{true}\\input{%DOCFILE%}"
+      ]
+    },
+    {
+      "name": "lualatex-es-compact",
+      "command": "lualatex",
+      "args": [
+        "-interaction=nonstopmode",
+        "-halt-on-error",
+        "-jobname=resume-es-compact",
+        "\\def\\ResumeLang{es}\\def\\ResumeCompact{true}\\input{%DOCFILE%}"
+      ]
     }
   ],
   "latex-workshop.latex.recipes": [
@@ -126,6 +152,14 @@
     {
       "name": "LuaLaTeX (EN + ES)",
       "tools": ["lualatex-en", "lualatex-en", "lualatex-es", "lualatex-es"]
+    },
+    {
+      "name": "LuaLaTeX (EN 1-Page)",
+      "tools": ["lualatex-en-compact", "lualatex-en-compact"]
+    },
+    {
+      "name": "LuaLaTeX (ES 1-Page)",
+      "tools": ["lualatex-es-compact", "lualatex-es-compact"]
     }
   ],
   "latex-workshop.latex.autoClean.run": "onBuilt",

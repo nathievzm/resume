@@ -6,10 +6,10 @@
 
 \NewDocumentCommand{\SkillRow}{O{continue} m m}{%
     \noindent%
-    \begin{minipage}[t]{114pt}\raggedright\TextLabel{#2}\end{minipage}%
+    \begin{minipage}[t]{112pt}\raggedright\TextLabel{#2}\end{minipage}%
     \hspace{6pt}%
-    \begin{minipage}[t]{\dimeval{\linewidth-120pt}}\raggedright\TextBody{#3}\end{minipage}\par%
+    \begin{minipage}[t]{\dimeval{\linewidth-118pt}}\raggedright\TextBody{#3}\end{minipage}\par%
     \IfLastTF{#1}{}{%
-        \vspace{3.4pt}{\color{Hairline!75}\hrule height 0.45pt}\vspace{3.4pt}%
+        \vspace{\IfCompactTF{2pt}{3.4pt}}{\color{Hairline!75}\hrule height 0.45pt}\vspace{\IfCompactTF{2pt}{3.4pt}}%
     }%
 }

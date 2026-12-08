@@ -13,6 +13,9 @@
 \bool_new:N \g_resume_icons_bool
 \bool_set_true:N \g_resume_icons_bool
 
+\bool_new:N \g_resume_compact_bool
+\bool_set_false:N \g_resume_compact_bool
+
 \cs_generate_variant:Nn \keys_set:nn { ne }
 \cs_generate_variant:Nn \file_input:n { e }
 
@@ -30,6 +33,9 @@
 
     icons .bool_gset:N = \g_resume_icons_bool,
     icons .initial:n = true,
+
+    compact .bool_gset:N = \g_resume_compact_bool,
+    compact .initial:n = false,
   }
 
 \NewDocumentCommand{\Setup}{m}
@@ -39,11 +45,28 @@
       { \keys_set:ne { resume } { lang = \ResumeLang } }
     \cs_if_exist:NT \ResumePaper
       { \keys_set:ne { resume } { paper = \ResumePaper } }
+    \cs_if_exist:NT \ResumeCompact
+      { \keys_set:ne { resume } { compact = \ResumeCompact } }
   }
 
 \NewExpandableDocumentCommand{\IfLangTF}{m m m}
   {
     \str_if_eq:VnTF \g_resume_lang_tl { #1 } { #2 } { #3 }
+  }
+
+\NewExpandableDocumentCommand{\IfCompactTF}{+m +m}
+  {
+    \bool_if:NTF \g_resume_compact_bool { #1 } { #2 }
+  }
+
+\NewDocumentCommand{\IfCompactT}{+m}
+  {
+    \bool_if:NT \g_resume_compact_bool { #1 }
+  }
+
+\NewDocumentCommand{\IfCompactF}{+m}
+  {
+    \bool_if:NF \g_resume_compact_bool { #1 }
   }
 
 \NewDocumentCommand{\InputSection}{m}
@@ -58,12 +81,23 @@
 
 \NewDocumentCommand{\SelectPaperGeometry}{}
   {
-    \str_case:VnF \g_resume_paper_tl
+    \bool_if:NTF \g_resume_compact_bool
       {
-        { letter } { \geometry{letterpaper, top=0.49in, bottom=0.46in, left=0.56in, right=0.56in} }
-        { a4 }     { \geometry{a4paper, top=0.68in, bottom=0.65in, left=0.45in, right=0.45in} }
+        \str_case:VnF \g_resume_paper_tl
+          {
+            { letter } { \geometry{letterpaper, top=0.35in, bottom=0.34in, left=0.43in, right=0.43in} }
+            { a4 }     { \geometry{a4paper, top=0.42in, bottom=0.40in, left=0.40in, right=0.40in} }
+          }
+          { \geometry{letterpaper, top=0.35in, bottom=0.34in, left=0.43in, right=0.43in} }
       }
-      { \geometry{letterpaper, top=0.49in, bottom=0.46in, left=0.56in, right=0.56in} }
+      {
+        \str_case:VnF \g_resume_paper_tl
+          {
+            { letter } { \geometry{letterpaper, top=0.46in, bottom=0.42in, left=0.48in, right=0.48in} }
+            { a4 }     { \geometry{a4paper, top=0.66in, bottom=0.62in, left=0.45in, right=0.45in} }
+          }
+          { \geometry{letterpaper, top=0.46in, bottom=0.42in, left=0.48in, right=0.48in} }
+      }
   }
 
 \ExplSyntaxOff

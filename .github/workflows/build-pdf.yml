@@ -16,6 +16,10 @@ on:
         type: choice
         options: [letter, a4]
         default: letter
+      compact:
+        description: generate 1-page compact edition instead of 2-page default
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -51,29 +55,46 @@ jobs:
       - name: compile en & es pdfs with lualatex
         env:
           PAPER: ${{ inputs.paper || 'letter' }}
+          COMPACT: ${{ inputs.compact || 'false' }}
         run: |
           case "$PAPER" in
             letter|a4) ;;
             *) echo "invalid paper option: $PAPER"; exit 1 ;;
           esac
+          case "$COMPACT" in
+            true|false) ;;
+            *) echo "invalid compact option: $COMPACT"; exit 1 ;;
+          esac
+
+          if [ "$COMPACT" = "true" ]; then
+            en_job="Nathalie_Zambrano_Resume_EN_1Page"
+            es_job="Nathalie_Zambrano_CV_ES_1Page"
+          else
+            en_job="Nathalie_Zambrano_Resume_EN"
+            es_job="Nathalie_Zambrano_CV_ES"
+          fi
 
           docker run --rm \
             -e PAPER="$PAPER" \
+            -e COMPACT="$COMPACT" \
+            -e EN_JOB="$en_job" \
+            -e ES_JOB="$es_job" \
             -v "${{ github.workspace }}:/work" \
             -w /work/src \
             ghcr.io/xu-cheng/texlive-alpine:latest \
             sh -euc '
               for pass in 1 2; do
-                lualatex -interaction=nonstopmode -halt-on-error -jobname=Nathalie_Zambrano_Resume_EN "\def\ResumeLang{en}\def\ResumePaper{$PAPER}\input{resume}"
+                lualatex -interaction=nonstopmode -halt-on-error -jobname="$EN_JOB" "\def\ResumeLang{en}\def\ResumePaper{$PAPER}\def\ResumeCompact{$COMPACT}\input{resume}"
               done
               for pass in 1 2; do
-                lualatex -interaction=nonstopmode -halt-on-error -jobname=Nathalie_Zambrano_CV_ES "\def\ResumeLang{es}\def\ResumePaper{$PAPER}\input{resume}"
+                lualatex -interaction=nonstopmode -halt-on-error -jobname="$ES_JOB" "\def\ResumeLang{es}\def\ResumePaper{$PAPER}\def\ResumeCompact{$COMPACT}\input{resume}"
               done
             '
 
       - name: send pdfs to private telegram chat
         env:
           PAPER: ${{ inputs.paper || 'letter' }}
+          COMPACT: ${{ inputs.compact || 'false' }}
           SHORT_SHA: ${{ github.sha }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -84,6 +105,16 @@ jobs:
           fi
 
           short_sha="${SHORT_SHA%"${SHORT_SHA#???????}"}"
+          if [ "$COMPACT" = "true" ]; then
+            en_file="src/Nathalie_Zambrano_Resume_EN_1Page.pdf"
+            es_file="src/Nathalie_Zambrano_CV_ES_1Page.pdf"
+            layout_tag="${PAPER} · 1-page"
+          else
+            en_file="src/Nathalie_Zambrano_Resume_EN.pdf"
+            es_file="src/Nathalie_Zambrano_CV_ES.pdf"
+            layout_tag="${PAPER}"
+          fi
+
           send_doc() {
             file="$1"
             caption="$2"
@@ -100,8 +131,8 @@ jobs:
             rm -f /tmp/tg_resp.json
           }
 
-          send_doc "src/Nathalie_Zambrano_Resume_EN.pdf" "🎀 Resume (EN · ${PAPER} · ${short_sha})"
-          send_doc "src/Nathalie_Zambrano_CV_ES.pdf" "🎀 CV (ES · ${PAPER} · ${short_sha})"
+          send_doc "$en_file" "🎀 Resume (EN · ${layout_tag} · ${short_sha})"
+          send_doc "$es_file" "🎀 CV (ES · ${layout_tag} · ${short_sha})"
 
       - name: clean up private contact & generated pdfs
         if: always()
