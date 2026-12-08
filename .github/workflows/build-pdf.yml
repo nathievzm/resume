@@ -30,6 +30,8 @@ jobs:
     steps:
       - name: checkout repository
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: inject private contact from secrets (if configured)
         env:
@@ -95,7 +97,9 @@ jobs:
         env:
           PAPER: ${{ inputs.paper || 'letter' }}
           COMPACT: ${{ inputs.compact || 'false' }}
-          SHORT_SHA: ${{ github.sha }}
+          FULL_SHA: ${{ github.sha }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
@@ -104,35 +108,126 @@ jobs:
             exit 0
           fi
 
-          short_sha="${SHORT_SHA%"${SHORT_SHA#???????}"}"
           if [ "$COMPACT" = "true" ]; then
             en_file="src/Nathalie_Zambrano_Resume_EN_1Page.pdf"
             es_file="src/Nathalie_Zambrano_CV_ES_1Page.pdf"
-            layout_tag="${PAPER} · 1-page"
           else
             en_file="src/Nathalie_Zambrano_Resume_EN.pdf"
             es_file="src/Nathalie_Zambrano_CV_ES.pdf"
-            layout_tag="${PAPER}"
           fi
 
-          send_doc() {
-            file="$1"
-            caption="$2"
-            code=$(curl -sS -o /tmp/tg_resp.json -w "%{http_code}" \
-              -F "chat_id=${TELEGRAM_CHAT_ID}" \
-              -F "document=@${file}" \
-              -F "caption=${caption}" \
-              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendDocument")
-            if [ "$code" != "200" ]; then
-              echo "telegram upload failed for ${file} with HTTP ${code}"
-              rm -f /tmp/tg_resp.json
-              exit 1
-            fi
-            rm -f /tmp/tg_resp.json
-          }
+          EXACT_TAG=$(git describe --tags --exact-match HEAD 2>/dev/null || true)
+          LATEST_TAG=$(git describe --tags --abbrev=0 2>/dev/null || true)
+          COMMIT_MSG=$(git log -1 --pretty=%s)
+          export EXACT_TAG LATEST_TAG COMMIT_MSG
 
-          send_doc "$en_file" "🎀 Resume (EN · ${layout_tag} · ${short_sha})"
-          send_doc "$es_file" "🎀 CV (ES · ${layout_tag} · ${short_sha})"
+          python3 - <<'PY'
+          import html
+          import json
+          import os
+          import pathlib
+
+          paper = os.environ.get("PAPER", "letter")
+          compact = os.environ.get("COMPACT", "false")
+          full_sha = os.environ["FULL_SHA"]
+          short_sha = full_sha[:7]
+          repo = os.environ["REPO"]
+          event_name = os.environ.get("EVENT_NAME", "")
+          exact_tag = os.environ.get("EXACT_TAG", "").strip()
+          latest_tag = os.environ.get("LATEST_TAG", "").strip()
+          commit_msg = " ".join(os.environ.get("COMMIT_MSG", "").split())
+
+          if len(commit_msg) > 160:
+              commit_msg = commit_msg[:159] + "…"
+
+          esc_exact = html.escape(exact_tag, quote=False)
+          esc_latest = html.escape(latest_tag, quote=False)
+          esc_msg = html.escape(commit_msg, quote=False)
+          esc_repo = html.escape(repo, quote=False)
+
+          paper_label = "A4" if paper == "a4" else "Letter"
+          pages_label = "1 página (compact)" if compact == "true" else "2 páginas"
+          trigger_suffix = " · manual" if event_name == "workflow_dispatch" else ""
+
+          if exact_tag:
+              header = f"🎀 <b>Resume Build</b> · 🏷️ <code>{esc_exact}</code>"
+          elif latest_tag:
+              header = f"🎀 <b>Resume Build</b> · <code>{short_sha}</code> (base <code>{esc_latest}</code>)"
+          else:
+              header = f"🎀 <b>Resume Build</b> · <code>{short_sha}</code>"
+
+          caption_lines = [
+              header,
+              f"📄 {pages_label} · {paper_label}{trigger_suffix}",
+              f"📝 <i>{esc_msg}</i>",
+              f'🔗 <a href="https://github.com/{esc_repo}/commit/{full_sha}">Ver commit {short_sha}</a>',
+          ]
+          caption = "\n".join(caption_lines)
+
+          media = [
+              {"type": "document", "media": "attach://en_pdf"},
+              {
+                  "type": "document",
+                  "media": "attach://es_pdf",
+                  "caption": caption,
+                  "parse_mode": "HTML",
+              },
+          ]
+          pathlib.Path("/tmp/tg_media.json").write_text(
+              json.dumps(media, ensure_ascii=False), encoding="utf-8"
+          )
+          PY
+
+          code=$(curl -sS -o /tmp/tg_resp.json -w "%{http_code}" \
+            -F "chat_id=${TELEGRAM_CHAT_ID}" \
+            -F "en_pdf=@${en_file}" \
+            -F "es_pdf=@${es_file}" \
+            -F "media=</tmp/tg_media.json" \
+            "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMediaGroup")
+
+          if [ "$code" != "200" ]; then
+            echo "telegram media group upload failed with HTTP ${code}"
+            python3 - <<'PY'
+          import json, pathlib
+          try:
+              data = json.loads(pathlib.Path("/tmp/tg_resp.json").read_text(encoding="utf-8"))
+              print("telegram error:", data.get("description", "unknown error"))
+          except Exception as exc:
+              print("failed to parse telegram error response:", exc)
+          PY
+            rm -f /tmp/tg_media.json /tmp/tg_resp.json
+            exit 1
+          fi
+
+          msg_id=$(python3 - <<'PY'
+          import json, pathlib
+          data = json.loads(pathlib.Path("/tmp/tg_resp.json").read_text(encoding="utf-8"))
+          result = data.get("result") or []
+          if result:
+              print(result[-1].get("message_id", result[0].get("message_id", "")))
+          PY
+          )
+
+          if [ -n "$msg_id" ]; then
+            pin_code=$(curl -sS -o /tmp/tg_pin_resp.json -w "%{http_code}" \
+              -d "chat_id=${TELEGRAM_CHAT_ID}" \
+              -d "message_id=${msg_id}" \
+              -d "disable_notification=true" \
+              "https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/pinChatMessage")
+            if [ "$pin_code" != "200" ]; then
+              echo "warning: telegram pinChatMessage failed with HTTP ${pin_code}"
+              python3 - <<'PY'
+          import json, pathlib
+          try:
+              data = json.loads(pathlib.Path("/tmp/tg_pin_resp.json").read_text(encoding="utf-8"))
+              print("telegram pin error:", data.get("description", "unknown error"))
+          except Exception as exc:
+              print("failed to parse telegram pin response:", exc)
+          PY
+            fi
+          fi
+
+          rm -f /tmp/tg_media.json /tmp/tg_resp.json /tmp/tg_pin_resp.json
 
       - name: clean up private contact & generated pdfs
         if: always()
